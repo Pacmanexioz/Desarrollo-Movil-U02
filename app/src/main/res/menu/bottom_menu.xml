@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/btnInicio"
+        android:icon="@drawable/outline_inicio"
+        android:title="@string/strInicio">
+    </item>
+    <item
+        android:id="@+id/btnAcercade"
+        android:icon="@drawable/outline_acercade"
+        android:title="@string/stracercade">
+    </item>
+    <item
+        android:id="@+id/btnAlumno"
+        android:icon="@drawable/outline_alumno"
+        android:title="@string/strAlumnos">
+    </item>
+    <item
+        android:id="@+id/btnLista"
+        android:icon="@drawable/outline_lista"
+        android:title="@string/strLista">
+    </item>
+    <item
+        android:id="@+id/btnSalir"
+        android:icon="@drawable/outline_salir"
+        android:title="@string/strSalir">
+    </item>
+</menu>
