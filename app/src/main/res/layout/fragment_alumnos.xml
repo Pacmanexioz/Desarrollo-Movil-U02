@@ -1,26 +1,158 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/azul_fondo"
     tools:context=".AlumnosFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <LinearLayout
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/Morado">
+        android:layout_height="wrap_content"
+        android:background="@color/azul_oscuro">
 
-        <TextView
+        android:id="@+id/txtGrado">
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/black"
-            android:text="@string/strAlumnos"
-            android:textSize="30sp"
-            android:textAlignment="center"
-            android:textColor="@color/white">
-        </TextView>
+            android:layout_height="706dp"
+            android:orientation="vertical"
+            android:padding="20dp">
 
-    </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/azul_medio"
+                android:elevation="3dp"
+                android:gravity="center"
+                android:padding="12dp"
+                android:text="@string/AlumnoTitulo"
+                android:textColor="@color/blanco"
+                android:textSize="22dp"
+                android:textStyle="bold">
 
-</FrameLayout>
+            </TextView>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/AlumnoMatricula"
+                android:textColor="@color/blanco"
+                android:id="@+id/lblMatricula">
+            </TextView>
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_edittext_azul"
+                android:hint="@string/hintMatricula"
+                android:textColor="@color/azul_texto"
+                android:textColorHint="@color/azul_claro"
+                android:id="@+id/txtMatricula">
+            </EditText>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/NombreAlumno"
+                android:textColor="@color/blanco"
+                android:id="@+id/lblNombre">
+            </TextView>
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_edittext_azul"
+                android:hint="@string/hintNombre"
+                android:textColor="@color/azul_texto"
+                android:textColorHint="@color/azul_claro"
+                android:id="@+id/txtNombre">
+            </EditText>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/DomicilioAlumno"
+                android:textColor="@color/blanco"
+                android:id="@+id/lblDomicilio">
+            </TextView>
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_edittext_azul"
+                android:hint="@string/hintDomicilio"
+                android:textColor="@color/azul_texto"
+                android:textColorHint="@color/azul_claro"
+                android:id="@+id/txtDomicilio">
+            </EditText>
+            <ImageView
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="@color/azul_muy_claro"
+                android:contentDescription="@string/strAlumnos"
+                android:padding="10dp"
+                android:src="@drawable/alumno"
+                android:id="@+id/imgAlumno">
+            </ImageView>
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_edittext_azul"
+                android:hint="@string/hintGrado"
+                android:textColor="@color/azul_texto"
+                android:textColorHint="@color/azul_claro"
+                android:id="@+id/txtGrado">
+            </EditText>
+            <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_edittext_azul"
+                android:hint="@string/hintURL"
+                android:textColor="@color/azul_texto"
+                android:textColorHint="@color/azul_claro"
+                android:id="@+id/txtURL">
+            </EditText>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:weightSum="3">
+                <Button
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/azul_medio"
+                    android:text="@string/btnGuardar"
+                    android:textColor="@color/blanco"
+                    android:id="@+id/btnGuardar">
+                </Button>
+                <Button
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginRight="5dp"
+                    android:layout_marginLeft="5dp"
+                    android:backgroundTint="@color/azul_medio"
+                    android:text="@string/btnBuscar"
+                    android:textColor="@color/blanco"
+                    android:id="@+id/btnBuscar">
+                </Button>
+                <Button
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/azul_medio"
+                    android:text="@string/btnBorrar"
+                    android:textColor="@color/blanco"
+                    android:id="@+id/btnBorrar">
+                </Button>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</ScrollView>

@@ -8,4 +8,13 @@
     <color name="Rojo">#FF0000</color>
     <color name="Naranja">#DE6F23</color>
     <color name="Amarillo">#FFC729</color>
+
+    <color name="azul_fondo">#0D47A1</color>
+    <color name="azul_oscuro">#1565C0</color>
+    <color name="azul_medio">#1E88E5</color>
+    <color name="azul_claro">#64B5F6</color>
+    <color name="azul_muy_claro">#BBDEFB</color>
+    <color name="azul_texto">#0D47A1</color>
+    <color name="blanco">#FFFFFF</color>
+    <color name="negro">#000000</color>
 </resources>
