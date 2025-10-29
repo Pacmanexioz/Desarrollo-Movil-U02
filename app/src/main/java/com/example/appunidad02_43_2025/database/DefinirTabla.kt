@@ -4,12 +4,13 @@ import android.provider.BaseColumns
 
 class DefinirTabla {
     object Alumnos : BaseColumns{
-        const val TABLA = "Alumnos"
-        const val ID = "Id"
-        const val MATRICULA = "Mactricula"
-        const val NOMBRE = "Nombre"
-        const val DOMICILIO = "Domicilio"
-         const val ESPECIALIDAD = "Especialidad"
-        const val  FOTO = "Foto"
+        const val TABLA = "alumnos"
+        const val ID = "id"
+        const val MATRICULA = "matricula"
+        const val NOMBRE = "nombre"
+        const val FOTO ="foto"
+        const val DOMICILIO = "domicilio"
+        const val ESPECIALIDAD = "especialidad"
+
     }
 }

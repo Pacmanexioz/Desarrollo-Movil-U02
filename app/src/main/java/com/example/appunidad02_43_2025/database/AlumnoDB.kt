@@ -5,10 +5,11 @@ import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 
-class AlumnoDB(private val context: Context) {
-    private val dbHelper: AlumnoDBHelper = AlumnoDBHelper(context)
+class AlumnoDB (private val context : Context) {
+
+    private val dbHelper : AlumnoDBHelper = AlumnoDBHelper(context)
     private lateinit var db: SQLiteDatabase
-    private val LeerRegistro = arrayOf(
+    private val leerRegistro = arrayOf(
         DefinirTabla.Alumnos.ID,
         DefinirTabla.Alumnos.MATRICULA,
         DefinirTabla.Alumnos.NOMBRE,
@@ -17,85 +18,85 @@ class AlumnoDB(private val context: Context) {
         DefinirTabla.Alumnos.FOTO
     )
 
-    fun OpenDataBase() {
+    fun openDataBase (){
         db = dbHelper.writableDatabase
     }
 
-    fun InsertarAlumno(alumnos: Alumno): Long {
+    fun insertAlumno (alumno : Alumno): Long{
         val value = ContentValues().apply {
-            put(DefinirTabla.Alumnos.MATRICULA, alumnos.Matricula)
-            put(DefinirTabla.Alumnos.NOMBRE, alumnos.Nombre)
-            put(DefinirTabla.Alumnos.DOMICILIO, alumnos.Domicilio)
-            put(DefinirTabla.Alumnos.ESPECIALIDAD, alumnos.Especialidad)
-            put(DefinirTabla.Alumnos.FOTO, alumnos.Foto)
+            put(DefinirTabla.Alumnos.MATRICULA, alumno.matricula)
+            put(DefinirTabla.Alumnos.NOMBRE, alumno.nombre)
+            put(DefinirTabla.Alumnos.DOMICILIO, alumno.domicilio)
+            put(DefinirTabla.Alumnos.ESPECIALIDAD, alumno.especialidad)
+            put(DefinirTabla.Alumnos.FOTO, alumno.foto)
         }
-        return db.insert(DefinirTabla.Alumnos.TABLA, null, value)
+        return db.insert(DefinirTabla.Alumnos.TABLA,null, value)
+
     }
 
-    fun ActualizarAlumno(alumnos: Alumno, id: Int): Int {
+    fun actualizarAlumno(alumno: Alumno, id: Int): Int {
         val value = ContentValues().apply {
-            put(DefinirTabla.Alumnos.MATRICULA, alumnos.Matricula)
-            put(DefinirTabla.Alumnos.NOMBRE, alumnos.Nombre)
-            put(DefinirTabla.Alumnos.DOMICILIO, alumnos.Domicilio)
-            put(DefinirTabla.Alumnos.ESPECIALIDAD, alumnos.Especialidad)
-            put(DefinirTabla.Alumnos.FOTO, alumnos.Foto)
+            put(DefinirTabla.Alumnos.MATRICULA, alumno.matricula)
+            put(DefinirTabla.Alumnos.NOMBRE, alumno.nombre)
+            put(DefinirTabla.Alumnos.DOMICILIO, alumno.domicilio)
+            put(DefinirTabla.Alumnos.ESPECIALIDAD, alumno.especialidad)
+            put(DefinirTabla.Alumnos.FOTO, alumno.foto)
         }
-        return db.update(
-            DefinirTabla.Alumnos.TABLA, value, "${DefinirTabla.Alumnos.ID}=?",
+
+        return db.update(DefinirTabla.Alumnos.TABLA, value, "${DefinirTabla.Alumnos.ID} = ?",
             arrayOf(id.toString())
         )
+
     }
 
-    fun BorrarAlumno(id: Int): Int {
-        return db.delete(
-            DefinirTabla.Alumnos.TABLA, "${DefinirTabla.Alumnos.ID}=?",
-            arrayOf()
-        )
+
+    fun borrarAlumno (id : Int) : Int {
+        return db.delete(DefinirTabla.Alumnos.TABLA, "${DefinirTabla.Alumnos.ID} = ?", arrayOf(id.toString()))
     }
 
-    fun MostrarAlumno(cursor: Cursor): Alumno {
-        if (!cursor.isAfterLast) {
+    fun mostrarAlumno(cursor: Cursor): Alumno{
+        if (cursor.moveToFirst()) {
             return Alumno().apply {
-                Id = cursor.getInt(0)
-                Matricula = cursor.getString(1)
-                Nombre = cursor.getString(2)
-                Domicilio = cursor.getString(3)
-                Especialidad = cursor.getString(4)
-                Foto = cursor.getString(5)
+                id = cursor.getInt(0)
+                matricula = cursor.getString(1)
+                nombre = cursor.getString(2)
+                domicilio = cursor.getString(3)
+                especialidad = cursor.getString(4)
+                foto = cursor.getString(5)
             }
         }
         return Alumno()
     }
 
-    fun GetAlumnos(matricula: String): Alumno {
+
+    fun getAlumno(matricula: String): Alumno {
         val db = dbHelper.readableDatabase
-        val curso = db.query(
-            DefinirTabla.Alumnos.TABLA, LeerRegistro,
-            "${DefinirTabla.Alumnos.MATRICULA}=?",
-            arrayOf(matricula.toString()), null, null, null
-        )
+        val curso = db.query(DefinirTabla.Alumnos.TABLA,leerRegistro,
+            "${DefinirTabla.Alumnos.MATRICULA} = ?",
+            arrayOf(matricula), null,null,null)
         curso.moveToFirst()
-        val alumno = MostrarAlumno(curso)
+        val alumno = mostrarAlumno(curso);
+
         curso.close()
         return alumno
     }
 
-    fun LeerTodos(): ArrayList<Alumno> {
+
+    fun leerTodos() : ArrayList<Alumno>{
         val cursor = db.query(
             DefinirTabla.Alumnos.TABLA,
-            LeerRegistro, null, null, null, null, null
+            leerRegistro, null , null, null, null, null
         )
-        val ListaAlumno = ArrayList<Alumno>()
+        val listaAlumno = ArrayList<Alumno>()
         cursor.moveToFirst()
-        while (!cursor.isAfterLast) {
-            val alumno = MostrarAlumno(cursor)
-            ListaAlumno.add(alumno)
+        while (!cursor.isAfterLast){
+            val alumno = mostrarAlumno(cursor)
+            listaAlumno.add(alumno)
             cursor.moveToNext()
         }
         cursor.close()
-        return ListaAlumno
+        return listaAlumno
     }
-    fun Close(){
-        dbHelper.close()
-    }
+
+    fun close (){ dbHelper.close() }
 }
