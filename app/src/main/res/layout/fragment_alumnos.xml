@@ -105,7 +105,7 @@
             </EditText>
             <EditText
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="40dp"
                 android:background="@drawable/bg_edittext_azul"
                 android:hint="@string/hintURL"
                 android:textColor="@color/azul_texto"
