@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 
+
 class ListaFragment : Fragment() {
     private lateinit var adapter: DbAdapter
     private lateinit var rcvLista: RecyclerView
@@ -31,6 +32,8 @@ class ListaFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+
         iniciarComponentes(view)
         eventosClic()
         cargarAlumnos()
@@ -52,6 +55,36 @@ class ListaFragment : Fragment() {
             cambiarFragment()
         }
 
+        adapter.setOnClickListener (View.OnClickListener{
+            val pos: Int = rcvLista.getChildLayoutPosition(it)
+            val alumno: Alumno = adapter.getAlumnoEnPosicion(pos)
+            val bundle = Bundle().apply {
+                putSerializable("miAlumno",alumno)
+            }
+            val alumnosFragment = AlumnosFragment()
+            alumnosFragment.arguments=bundle
+            parentFragmentManager.beginTransaction().replace(R.id.frmContenedor,alumnosFragment).addToBackStack(null).commit()
+
+
+        })
+
+        srv.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                return false
+            }
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                val texto = newText ?: ""
+                val filtro = ListaAlumno.filter {
+                    it.nombre.contains(texto) ||
+                            it.matricula.contains(texto)
+                }
+
+                adapter.actualizarLista(ArrayList(filtro))
+                return true
+            }
+        })
+
     }
 
     fun cambiarFragment(){
@@ -59,8 +92,8 @@ class ListaFragment : Fragment() {
             AlumnosFragment()).addToBackStack(null).commit()
     }
     fun cargarAlumnos(){
-        db.openDataBase()
         ListaAlumno.clear()
+        db.openDataBase()
         ListaAlumno = db.leerTodos()
         adapter.notifyDataSetChanged()
         adapter.actualizarLista(ListaAlumno)

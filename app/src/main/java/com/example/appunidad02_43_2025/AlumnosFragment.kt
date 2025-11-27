@@ -1,4 +1,5 @@
 package com.example.appunidad02_43_2025
+
 import com.example.appunidad02_43_2025.database.Alumno
 import com.example.appunidad02_43_2025.database.AlumnoDB
 import android.app.Activity
@@ -19,30 +20,21 @@ import android.net.Uri
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 
-
 class AlumnosFragment : Fragment() {
     private lateinit var btnGuardar : Button
     private  lateinit var  btnBuscar : Button
     private  lateinit var  btnBorrar : Button
     private lateinit var  btnLimpiar : Button
-
     private lateinit var txtMatricula : EditText
     private lateinit var  txtNombre : EditText
     private lateinit var txtDomicilio : EditText
     private lateinit var txtEspecialidad : EditText
-
     private lateinit var imgFoto : ImageView
-
     private lateinit var db: AlumnoDB
-
     private lateinit var txtFoto: TextView
     companion object{
         private const val PICK_IMAGE_REQUEST = 1
     }
-
-
-
-
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -65,6 +57,9 @@ class AlumnosFragment : Fragment() {
         txtEspecialidad = view.findViewById(R.id.txtEspecialidad)
         imgFoto = view.findViewById(R.id.imgAlumno)
         txtFoto = view.findViewById(R.id.txtURL)
+        AlumnoFromListFragment()
+
+        
     }
     fun eventosClic(){
         btnGuardar.setOnClickListener(View.OnClickListener{
@@ -77,7 +72,8 @@ class AlumnosFragment : Fragment() {
 
             if (matricula.isEmpty() || nombre.isEmpty() || domicilio.isEmpty() || especialidad.isEmpty()) {
                 Toast.makeText(context, "Debe llenar todos los campos", Toast.LENGTH_SHORT).show()
-            } else {
+            }
+            else {
 
                 val db = AlumnoDB(requireContext())
                 db.openDataBase()
@@ -101,12 +97,14 @@ class AlumnosFragment : Fragment() {
                         Toast.makeText(requireContext(), "Error al actualizar alumno", Toast.LENGTH_SHORT).show()
                     }
 
-                } else {
+                }
+                else {
                     val id = db.insertAlumno(alumnoDatos)
 
                     if (id > 0) {
                         Toast.makeText(requireContext(), "Se agregó con éxito ID= $id", Toast.LENGTH_SHORT).show()
-                    } else {
+                    }
+                    else {
                         Toast.makeText(requireContext(), "Error al agregar alumno", Toast.LENGTH_SHORT).show()
                     }
                 }
@@ -123,6 +121,7 @@ class AlumnosFragment : Fragment() {
                 db.openDataBase()
                 val alumno = db.getAlumno(txtMatricula.text.toString())
                 db.close()
+
                 if (alumno.id != 0){
                     txtNombre.setText(alumno.nombre)
                     txtDomicilio.setText(alumno.domicilio)
@@ -135,8 +134,9 @@ class AlumnosFragment : Fragment() {
 
                     imgFoto.tag = alumno.foto
                     txtFoto.text = alumno.foto
+                }
 
-                } else{
+                else{
                     Toast.makeText(requireContext(), "No se encontro alumno con esa matricula", Toast.LENGTH_SHORT).show()
                 }
             }
@@ -191,12 +191,37 @@ class AlumnosFragment : Fragment() {
             imgFoto.setImageResource(R.drawable.alumno)
             imgFoto.tag = null
         })
+
         imgFoto.setOnClickListener {
             val intent = Intent(Intent.ACTION_PICK)
             intent.type ="image/*"
             startActivityForResult(intent,PICK_IMAGE_REQUEST)
         }
     }
+
+    fun AlumnoFromListFragment(){
+        val alumnoLista = arguments?.getSerializable("miAlumno") as? Alumno
+        alumnoLista?.let { alumno ->
+            txtMatricula.setText(alumno.matricula)
+            txtNombre.setText(alumno.nombre)
+            txtDomicilio.setText(alumno.domicilio)
+            txtEspecialidad.setText(alumno.especialidad)
+            val urlFoto = alumno.foto
+            txtFoto.text = if (urlFoto.isNullOrEmpty()) "Sin URL" else urlFoto
+            imgFoto.tag = urlFoto
+            if (!urlFoto.isNullOrEmpty()) {
+                Glide.with(this)
+                    .load(urlFoto.toUri())
+                    .placeholder(R.drawable.alumno)
+                    .error(R.drawable.alumno)
+                    .into(imgFoto)
+            }
+            else {
+                imgFoto.setImageResource(R.drawable.alumno)
+            }
+        }
+    }
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
@@ -207,5 +232,4 @@ class AlumnosFragment : Fragment() {
             txtFoto.text = imgFoto.tag?.toString()
         }
     }
-
 }

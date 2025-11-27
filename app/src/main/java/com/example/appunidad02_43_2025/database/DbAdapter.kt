@@ -73,4 +73,9 @@ class DbAdapter(
         this.listener = listener
     }
 
+    fun getAlumnoEnPosicion(posicion: Int): Alumno {
+        return ListaAlumno[posicion]
+    }
+
+
 }
