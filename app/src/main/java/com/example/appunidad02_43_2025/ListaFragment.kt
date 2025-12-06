@@ -12,7 +12,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 
-
 class ListaFragment : Fragment() {
     private lateinit var adapter: DbAdapter
     private lateinit var rcvLista: RecyclerView
@@ -20,7 +19,6 @@ class ListaFragment : Fragment() {
     private lateinit var ListaAlumno: ArrayList<Alumno>
     private lateinit var srv: SearchView
     private lateinit var db: AlumnoDB
-
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -32,14 +30,15 @@ class ListaFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-
-        iniciarComponentes(view)
-        eventosClic()
-        cargarAlumnos()
+        IniciarComponentes(view)
+        EventosClic()
+        CargarAlumnos()
     }
-
-    fun iniciarComponentes(view: View) {
+    override fun onResume() {
+        super.onResume()
+        CargarAlumnos()
+    }
+    fun IniciarComponentes(view: View) {
         btnNuevof = view.findViewById(R.id.btnAgregar)
         srv = view.findViewById(R.id.srvAlumnos)
         rcvLista = view.findViewById(R.id.recId)
@@ -49,59 +48,52 @@ class ListaFragment : Fragment() {
         db = AlumnoDB(requireContext())
         rcvLista.adapter =adapter
     }
-
-    fun eventosClic(){
+    fun EventosClic(){
         btnNuevof.setOnClickListener {
-            cambiarFragment()
+            CambiarFragment()
         }
-
-        adapter.setOnClickListener (View.OnClickListener{
-            val pos: Int = rcvLista.getChildLayoutPosition(it)
-            val alumno: Alumno = adapter.getAlumnoEnPosicion(pos)
-            val bundle = Bundle().apply {
-                putSerializable("miAlumno",alumno)
-            }
-            val alumnosFragment = AlumnosFragment()
-            alumnosFragment.arguments=bundle
-            parentFragmentManager.beginTransaction().replace(R.id.frmContenedor,alumnosFragment).addToBackStack(null).commit()
-
-
-        })
-
         srv.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 return false
             }
 
             override fun onQueryTextChange(newText: String?): Boolean {
-                val texto = newText ?: ""
-                val filtro = ListaAlumno.filter {
-                    it.nombre.contains(texto) ||
-                            it.matricula.contains(texto)
-                }
-
-                adapter.actualizarLista(ArrayList(filtro))
+                adapter.filter.filter(newText)
                 return true
             }
         })
+        adapter.setOnClickListener {
+
+            val pos: Int = rcvLista.getChildAdapterPosition(it)
+            if (pos != RecyclerView.NO_POSITION) {
+                val alumno = adapter.getItem(pos)
+                val bundle = Bundle().apply {
+                    putSerializable("miAlumno", alumno)
+                }
+
+                val AlumnosFragment = AlumnosFragment()
+                AlumnosFragment.arguments = bundle
+                parentFragmentManager.beginTransaction()
+                    .replace(R.id.frmContenedor, AlumnosFragment)
+                    .addToBackStack(null)
+                    .commit()
+
+            }
+        }
 
     }
-
-    fun cambiarFragment(){
+    fun CambiarFragment(){
         parentFragmentManager.beginTransaction().replace(R.id.frmContenedor,
             AlumnosFragment()).addToBackStack(null).commit()
     }
-    fun cargarAlumnos(){
+    fun CargarAlumnos(){
         ListaAlumno.clear()
         db.openDataBase()
         ListaAlumno = db.leerTodos()
         adapter.notifyDataSetChanged()
         adapter.actualizarLista(ListaAlumno)
     }
-
-
     companion object {
-        // El código del companion object permanece igual...
         @JvmStatic
         fun newInstance(param1: String, param2: String) =
             ListaFragment().apply {
@@ -110,4 +102,5 @@ class ListaFragment : Fragment() {
                 }
             }
     }
+
 }

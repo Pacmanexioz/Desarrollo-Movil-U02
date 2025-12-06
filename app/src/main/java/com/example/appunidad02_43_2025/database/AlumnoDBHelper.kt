@@ -5,8 +5,8 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
 class AlumnoDBHelper(context: Context):SQLiteOpenHelper(context,DATABASE_NAME,null,DATABASE_VERSION) {
-    override fun onCreate(db: SQLiteDatabase?) { //variable que da es db
-        db?.execSQL(SQL_CREATE_ALUMNO)//el ?es cuando algunos objetos no hayan quedado muy claro
+    override fun onCreate(db: SQLiteDatabase?) {
+        db?.execSQL(SQL_CREATE_ALUMNO)
     }
 
     override fun onUpgrade(db: SQLiteDatabase?, oldVersion: Int, newVersion: Int) {
