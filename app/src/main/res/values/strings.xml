@@ -15,16 +15,17 @@
     <string name="hintDomicilio">Calle, #, Colonia</string>
     <string name="hintGrado">Grado, Licenciatura o Ing</string>
     <string name="hintURL">URL Foto</string>
-    <string name="btnGuardar">GUardar</string>
+    <string name="btnGuardar">Guardar</string>
     <string name="btnBuscar">Buscar</string>
     <string name="btnBorrar">Borrar</string>
+    <string name="btnLimpiar">Limpiar</string>
+    <string name="btnSincronizar">Sincronizar"</string>
 
     <string name="strBuscarA">Buscar Alumno</string>
     <string name="DescripcionFoto">Foto</string>
     <string name="Carrera">Carrera</string>
     <string name="Matricula">Matricula</string>
 
-    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
 </resources>

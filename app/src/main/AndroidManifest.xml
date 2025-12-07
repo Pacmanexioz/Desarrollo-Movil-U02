@@ -14,17 +14,15 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Appunidad02_43_2025">
         <activity
-            android:name=".fragment_list"
-            android:exported="false" />
-        <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:windowSoftInputMode="adjustPan">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
     </application>
 
 </manifest>

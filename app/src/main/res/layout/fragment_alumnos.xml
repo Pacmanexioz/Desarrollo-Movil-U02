@@ -153,9 +153,16 @@
             <Button
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Limpiar"
+                android:text="@string/btnLimpiar"
                 android:backgroundTint="@color/azul_fondo"
                 android:id="@+id/btnLimpiar">
+            </Button>
+            <Button
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btnSincronizar"
+                android:backgroundTint="@color/azul_fondo"
+                android:id="@+id/btnSincronizar">
             </Button>
 
         </LinearLayout>
