@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Appunidad02_43_2025</string>
     <string name="stracercade">Acerca de</string>
-    <string name="strInicio">Inicio</string>
+    <string name="strInicio">Acerca de Mi</string>
     <string name="strAlumnos">Crud Alumnos</string>
     <string name="strLista">Lista de Alumnos</string>
     <string name="strSalir">Salir de la App</string>
@@ -25,6 +25,12 @@
     <string name="DescripcionFoto">Foto</string>
     <string name="Carrera">Carrera</string>
     <string name="Matricula">Matricula</string>
+
+    <string name="Mi_matricula">2024030367</string>
+    <string name="Mi_nombre">Carlos Eduardo Zamudio Coronado</string>
+    <string name="Mi_especialidad">Tecnologias de la Informacion</string>
+    <string name="Mi_domicilio">Calle Ontario #3415</string>
+    <string name="Mi_QR">Mi información en QR</string>
 
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
